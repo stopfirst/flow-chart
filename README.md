@@ -105,6 +105,7 @@
      - 429가 오면 `Retry-After`(초, 없으면 10초)를 읽어 15초 이하면 기다렸다가 1번만 재시도, 더 길면 그 시간 동안 Coinalyze 호출을 쉬고 캐시 데이터를 회색 안내("Coinalyze 한도 대기 중 · 캐시 데이터 표시 (n초 후 재시도)")와 함께 표시합니다. 캐시가 전혀 없을 때만 ⚠ 경고가 뜹니다.
      - 같은 키를 다른 기기(폰·PC)에서 동시에 쓰면 한도를 나눠 씁니다(기기 간 제한은 공유되지 않음) → 자동 새로고침은 **1분 이상**, 여러 기기면 더 길게 권장.
 2. **Coinalyze 프록시 URL** (선택): 브라우저에서 Coinalyze 직접 호출이 CORS로 막힐 때만. `proxy/coinalyze-proxy.js`를 서버(예: Lightsail)에 띄우고 `https://내서버/v1` 입력.
+   - Supabase Edge Function(`proxy/supabase-coinalyze.ts`, 대시보드에 붙여넣을 땐 `.min.ts`)과 Node 프록시 모두 앱이 쓰는 5개 경로(exchanges·future-markets·spot-markets·ohlcv-history·liquidation-history)만 허용합니다. Edge Function은 인스턴스마다 IP당 분당 60회·전체 240회를 넘으면 429(Retry-After)를 돌려줍니다.
 3. **워터마크 라벨**: 카드 오른쪽 위 문구(기본 `STOPFIRST`).
 4. **OB 방식**: `백도식`(기본, 구조 돌파(BOS/CHoCH) 직전 마지막 반대색 봉 몸통, 방향별 1개) / `넓게`(이전 방식, 꼬리 전체, 여러 개).
 

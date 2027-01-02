@@ -6,11 +6,12 @@ const http = require('http');
 const PORT = +process.env.PORT || 8787;
 const ORIGIN = process.env.ALLOW_ORIGIN || 'https://stopfirst.github.io';
 const KEY = process.env.CA_KEY || '';
+const ALLOW = new Set(['/v1/exchanges', '/v1/future-markets', '/v1/spot-markets', '/v1/ohlcv-history', '/v1/liquidation-history']); // 앱이 쓰는 경로만
 http.createServer(async (req, res) => {
   const cors = { 'Access-Control-Allow-Origin': ORIGIN, 'Access-Control-Allow-Methods': 'GET, OPTIONS', 'Access-Control-Allow-Headers': 'api_key' };
   if (req.method === 'OPTIONS') { res.writeHead(204, cors); return res.end(); }
   const u = new URL(req.url, 'http://x');
-  if (req.method !== 'GET' || !u.pathname.startsWith('/v1/')) { res.writeHead(404, cors); return res.end(); }
+  if (req.method !== 'GET' || !ALLOW.has(u.pathname) || u.search.length > 2000) { res.writeHead(404, cors); return res.end(); }
   if (KEY) u.searchParams.set('api_key', KEY);
   try {
     const r = await fetch('https://api.coinalyze.net' + u.pathname + u.search);
